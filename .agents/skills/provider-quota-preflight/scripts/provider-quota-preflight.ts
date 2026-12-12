@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 import {
   defaultProviderQuotaPolicies,
+  providerQuotaPolicySnapshot,
   isOperatorProvidedOpenAiComplimentaryCandidate
 } from "../../../../probe/src/provider/providerQuotaPolicies.ts";
 import type {
@@ -710,6 +711,7 @@ export function runProviderQuotaPreflight(
 
   const output = {
     schema: "provider-quota-preflight/v1",
+    policy_snapshot: providerQuotaPolicySnapshot,
     generated_at: now.toISOString(),
     ledger_path: args.ledgerPath,
     budgets_path: args.budgetsPath,
@@ -739,8 +741,11 @@ function isDirectRun() {
 
 if (isDirectRun()) {
   try {
-    const { outputJson } = runProviderQuotaPreflight(process.argv.slice(2));
+    const { output, outputJson } = runProviderQuotaPreflight(process.argv.slice(2));
     console.log(outputJson.trimEnd());
+    if (output.final_status !== "allowed") {
+      process.exitCode = 2;
+    }
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error));
     process.exit(1);

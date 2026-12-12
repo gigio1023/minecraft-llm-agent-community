@@ -2,6 +2,7 @@
  * CLI for V4 individual capability cases.
  *
  * Flags: --manifest --case --provider --model --repeat --seed --out
+ * Provider-backed runs require --preflight <json>.
  * Optional: --offline --actor and tighter wall/request/token limits
  * Does not accept --benchmark-task; V4 reports require a validated manifest.
  */
@@ -23,6 +24,7 @@ type ParsedArgs = {
   caseId?: string;
   provider?: SocialCycleProviderId;
   model?: string;
+  preflightPath?: string;
   repeat?: number;
   seed?: string;
   out?: string;
@@ -88,6 +90,9 @@ function parseArgs(argv: string[]): ParsedArgs {
       index++;
     } else if (arg === "--model" && next) {
       options.model = next;
+      index++;
+    } else if (arg === "--preflight" && next) {
+      options.preflightPath = path.resolve(next);
       index++;
     } else if (arg === "--repeat" && next) {
       options.repeat = parsePositiveInt(next, "--repeat");
@@ -259,6 +264,7 @@ async function main() {
       outDir: path.resolve(parsed.out),
       providerId,
       model: parsed.model,
+      preflightPath: parsed.preflightPath,
       seed: parsed.seed,
       actorId: parsed.actor,
       connectToWorld,

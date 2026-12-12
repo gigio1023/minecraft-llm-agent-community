@@ -1,5 +1,11 @@
 import type { ProviderUsageBudget } from "./providerUsageTracker.js";
 
+/** Date of the repository matrix revision. Live quotas still require operator verification. */
+export const providerQuotaPolicySnapshot = {
+  revision_date: "2026-07-30",
+  scope: "Repository budget estimates for exact provider and model matches"
+} as const;
+
 type ProviderQuotaPolicy = ProviderUsageBudget & {
   quota_policy_id: string;
   quota_metric: "api_calls" | "tokens" | "mixed";

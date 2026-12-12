@@ -19,6 +19,7 @@ function parseArgs(argv: string[]) {
     actor?: string;
     provider?: SocialCycleProviderId;
     model?: string;
+    preflightPath?: string;
     cycles?: number;
     maxActionsPerCycle?: number;
     report?: string;
@@ -53,6 +54,9 @@ function parseArgs(argv: string[]) {
       index++;
     } else if (arg === "--model" && next) {
       options.model = next;
+      index++;
+    } else if (arg === "--preflight" && next) {
+      options.preflightPath = path.resolve(next);
       index++;
     } else if (arg === "--cycles" && next) {
       options.cycles = Number(next);
@@ -232,6 +236,7 @@ async function main() {
     cycles,
     maxActionsPerCycle,
     reportPath,
+    preflightPath: parsed.preflightPath,
     worldEvents: parsed.worldEvents,
     connectToWorld: parsed.connectToWorld,
     isolateWorkspace: parsed.isolateWorkspace,

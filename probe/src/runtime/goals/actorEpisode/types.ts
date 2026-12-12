@@ -1,3 +1,4 @@
+import type { ACTION_SKILL_AUTHORING_HELPER_API_VERSION } from "./mineflayerCodegenSkill.js";
 import type { CapabilityCaseContext, GeneratedActionSkillCandidate } from "../types.js";
 
 export type { CapabilityCaseContext, GeneratedActionSkillCandidate };
@@ -457,7 +458,7 @@ export type MineflayerCodegenSkillProjection = {
   skill_markdown: string;
   upstream_ref: string;
   applies_when: "outer Actor Turn selected author_mineflayer_action";
-  helper_api_version: "mineflayer-action-skill-helper/v1";
+  helper_api_version: typeof ACTION_SKILL_AUTHORING_HELPER_API_VERSION;
   allowed_ctx_helpers: string[];
   bounded_mineflayer_methods: string[];
   output_schema_rules: string[];
@@ -562,7 +563,7 @@ export type ActorTurnExecutionDraft =
       parameters: JsonObject;
       source_language: "typescript";
       source: string;
-      helper_api_version: "mineflayer-action-skill-helper/v1";
+      helper_api_version: typeof ACTION_SKILL_AUTHORING_HELPER_API_VERSION;
       helper_allowlist: string[];
       timeout_ms: number;
       verifier: JsonObject;

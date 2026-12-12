@@ -35,6 +35,7 @@ import type { OpenAiJsonProviderConfig } from "../provider/openaiApiJsonProvider
 import type { GeminiJsonProviderConfig } from "../provider/geminiApiJsonProvider.js";
 import type { ModelScopeApiProviderConfig } from "../provider/modelscopeApiProvider.js";
 import type { ModelStudioApiProviderConfig } from "../provider/modelStudioApiProvider.js";
+import { requireAllowedPreflight } from "../provider/requireAllowedPreflight.js";
 import { summarizeProviderUsage } from "../provider/providerUsageTracker.js";
 import type { JsonValue } from "../provider/inputSnapshot.js";
 import {
@@ -409,6 +410,7 @@ export type SocialCycleRunOptions = {
   cycles: number;
   maxActionsPerCycle: number;
   reportPath: string;
+  preflightPath?: string;
   worldEvents?: Array<{ summary: string; kind: WorldEventKind }>;
   connectToWorld?: boolean;
   actorWorkspaceRootDir?: string;
@@ -1042,6 +1044,25 @@ export async function runSocialCycle(input: SocialCycleRunOptions): Promise<Soci
   }
   report.agency_status.builtin_execution_source =
     input.providerId === "deterministic-social" || input.providerId === "scripted-social";
+  if (!report.agency_status.builtin_execution_source) {
+    const startedAt = Date.now();
+    if (input.preflightPath) {
+      if (path.resolve(input.preflightPath) === path.resolve(input.reportPath)) {
+        throw new Error("Preflight and run report must use different files");
+      }
+      report.provider_preflight_refs = [path.relative(path.dirname(input.reportPath), input.preflightPath)];
+    }
+    try {
+      requireAllowedPreflight(input);
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : "Invalid provider preflight";
+      report.provider_preflight_error = reason;
+      report.provider_error = reason;
+      report.runtime_status = "failed";
+      await writeJson(input.reportPath, report);
+      return { report, reportPath: input.reportPath, observedWallTimeMs: Date.now() - startedAt };
+    }
+  }
   report.actor_workspace_root_dir = rootDir;
   report.server = {
     mode: useFreshWorld ? "fresh_world" : "live_smoke",
