@@ -1,5 +1,6 @@
 /** Soul/LifeGoal/CycleGoal social runtime record schemas and small validators. */
 
+import type { ACTION_SKILL_AUTHORING_HELPER_API_VERSION } from "./actorEpisode/mineflayerCodegenSkill.js";
 import type {
   ActionSkillPostconditionResult,
   SettlementChecklist,
@@ -199,7 +200,7 @@ export type GeneratedActionSkillCandidate = {
   source_language: "typescript";
   source: string;
   input_schema: Record<string, unknown>;
-  helper_api_version: "mineflayer-action-skill-helper/v1";
+  helper_api_version: typeof ACTION_SKILL_AUTHORING_HELPER_API_VERSION;
   helper_allowlist: string[];
   timeout_ms: number;
   verifier: Record<string, unknown>;
@@ -348,6 +349,9 @@ export type SocialCycleRunReport = {
   /** Runtime-recorded capability progress; never derived from provider prose. */
   capability_progress?: CapabilityProgressSummary;
   action_hot_path?: "actor_turn";
+  /** Relative to the raw report directory, so the preflight can travel with the run. */
+  provider_preflight_refs?: string[];
+  provider_preflight_error?: string;
   provider_usage?: ProviderUsageSummary;
   runtime_status: "passed" | "failed" | "blocked" | "timeout" | "environment_blocked";
   active_episode_refs?: string[];

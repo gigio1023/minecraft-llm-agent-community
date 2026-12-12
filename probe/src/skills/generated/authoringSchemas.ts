@@ -8,13 +8,15 @@
  */
 import { assertDirectGeneratedActionSkillSource } from "../../generatedActionSkills/directExecutor.js";
 import type { GeneratedActionSkillCandidate } from "../../runtime/goals/types.js";
-import { mineflayerActionSkillHelperNames } from "../../runtime/goals/actorEpisode/mineflayerCodegenSkill.js";
+import {
+  ACTION_SKILL_AUTHORING_HELPER_API_VERSION,
+  mineflayerActionSkillHelperNames
+} from "../../runtime/goals/actorEpisode/mineflayerCodegenSkill.js";
 import { validateGeneratedSourceContracts } from "./sourceContracts.js";
 
 export const GENERATED_ACTION_SKILL_CANDIDATE_SCHEMA =
   "generated-action-skill-candidate/v1" as const;
-export const ACTION_SKILL_AUTHORING_HELPER_API_VERSION =
-  "mineflayer-action-skill-helper/v1" as const;
+export { ACTION_SKILL_AUTHORING_HELPER_API_VERSION };
 
 export type GeneratedActionSkillLifecycleStatus =
   | "draft"

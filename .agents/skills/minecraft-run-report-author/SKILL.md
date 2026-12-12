@@ -1,139 +1,81 @@
 ---
 name: minecraft-run-report-author
 description: >
-  Write, review, validate, or prepare Minecraft runtime run reports, HTML/static
-  reports, model-comparison summaries, Qwen/OpenAI/Gemini writeups, visual
-  evidence reports, public artifact summaries, or Korean/English "보고서"
-  requests from this repo's social-cycle, action-skill, provider, visual, or
-  embodied co-actor legibility artifacts including transition-row, public-history,
-  experiment-declaration, prediction, and score-report bundles. Use before
-  drafting report prose or publishing experiment conclusions.
+  Check whether Minecraft run artifacts support a report, public release,
+  HTML summary or model comparison. Use for run reports, publication
+  readiness, 실험 보고서 and 모델 비교. Use minecraft-agent-runtime-review
+  to diagnose the cause of a failed action.
 ---
 
 # Minecraft Run Report Author
 
-Use this skill to keep reports evidence-grounded. The goal is not pretty prose;
-it is preventing repeated overclaims, missing quota context, broken artifact
-refs, and screenshot-only conclusions.
+Start with two decisions. Can a reviewer reconstruct the run? Which claims
+survive inspection of the evidence? Complete files can still contain an
+invalid comparison.
 
-## Quick Start
+## Artifact checks
 
-1. Identify the exact artifact bundle. Do not use "latest" blindly.
-   Supported primary inputs include `social-cycle-run-report/v1`,
-   `legibility-session/v1`, `transition-row/v1` batches, visual evidence bundles,
-   and curated public report directories.
-2. If the run used a live provider, locate the preflight artifact or run
-   `provider-quota-preflight` before rerunning anything.
-3. For `social-cycle-run-report/v1`, run the runtime-review summarizer first:
+Identify the exact run, command, scenario, seed, actor, provider and model,
+cycle count, visual profile and date. Locate the preflight that preceded the
+run. A new check cannot reconstruct earlier approval. Use
+`provider-quota-preflight` before a provider-backed rerun.
 
-   ```bash
-   bun run .agents/skills/minecraft-agent-runtime-review/scripts/summarize-social-cycle-report.ts <report.json>
-   ```
+For `social-cycle-run-report/v1`, reconstruct the action evidence first.
 
-4. Run the readiness check before final report prose. For legibility sessions,
-   pass `session.json`; for social-cycle reports, pass `report.json`. Use
-   `--publishable` for
-   public/HTML/model-comparison reports where missing provider preflight or
-   scoring/preflight refs should fail instead of warn:
+```bash
+bun run .agents/skills/minecraft-agent-runtime-review/scripts/summarize-social-cycle-report.ts "$report"
+```
 
-   ```bash
-   bun run .agents/skills/minecraft-run-report-author/scripts/report-readiness-check.ts <report-or-session.json> --publishable
-   ```
+For a moved run, preserve the original bytes. Place
+`report-archive-relocation.json` beside the report. The
+`report-archive-relocation/v1` record must match the report SHA-256 and
+original workspace, with repository-relative references to the report,
+archived actor workspace and approved preflight. Both tools use that record.
 
-   If an archived raw report still contains its original absolute actor
-   workspace path, keep the raw report unchanged and place
-   `report-archive-relocation.json` beside it. The `report-archive-relocation/v1`
-   record must contain the repository-relative report, archived actor workspace,
-   and approved preflight refs plus the raw report SHA-256. Readiness resolves
-   that sidecar before the stale absolute path and verifies the approved
-   preflight artifact.
+Check the raw report or `legibility-session/v1` file. Use `--publishable` for
+public, HTML or comparative claims. Omit it for internal diagnosis.
 
-5. If the report will compare models or become a public/HTML artifact, also run
-   the focused audit/review commands that apply to the artifact:
+```bash
+bun run .agents/skills/minecraft-run-report-author/scripts/report-readiness-check.ts "$report" --publishable --json
+```
 
-   ```bash
-   cd probe
-   bun run probe:social-cycle-audit -- <report.json> --audit-report <audit.json>
-   bun run probe:social-cycle-review -- <report.json> --markdown <review.md>
-   bun run probe:social-cycle-benchmark-metrics -- --report <report.json> --out <metrics.json> --html <metrics.html>
-   bun run probe:social-cycle-benchmark-score -- --metrics <metrics.json> --out <score.json> --html <score.html>
-   ```
+For public or comparative social-cycle reports, also run the relevant audit
+and scoring commands from `probe` with the same report.
 
-## Required Report Shape
+```bash
+bun run probe:social-cycle-audit -- "$report" --audit-report "$audit"
+bun run probe:social-cycle-review -- "$report" --markdown "$review"
+bun run probe:social-cycle-benchmark-metrics -- --report "$report" --out "$metrics" --html "$metrics_html"
+bun run probe:social-cycle-benchmark-score -- --metrics "$metrics" --out "$score" --html "$score_html"
+```
 
-Start from evidence, then write prose. Include:
+## Evidence and publication decision
 
-- `Recording verdict`: whether artifacts are complete enough to review.
-- `Experiment verdict`: what the run actually supports.
-- `Claim table`: material claim, social claim, visual claim, provider/cost
-  claim, and exact source artifact/ref for each.
-- `Run identity`: command, scenario, seed, actor, provider/model, cycle count,
-  visual profile, and date.
-- `What happened`: outcome distribution, verified mutations, blockers,
-  observation loops, action concentration, retry constraints, and social signals.
-- `What was recorded`: report JSON, actor workspace, provider snapshots,
-  evidence refs, visual captures, preflight artifacts, usage ledger refs.
-- `What is not proven`: missing refs, weak screenshots, provider fallback,
-  stale/local-only artifacts, budget caveats, or unsupported research claims.
-- `Next experiment`: one narrow follow-up run or implementation fix.
+- **Recording verdict**. Identify missing or stale files, actor workspace,
+  provider snapshots, usage ledger, preflight, retry records and visual
+  captures. Report provider fallback, budget blockers and unresolved paths.
+- **Experiment verdict**. List verified changes, outcome counts, repeated
+  attempts and absent observations. Give each claim its strongest evidence,
+  remaining ambiguity and publication decision.
 
-For `legibility-session/v1` or `transition-row/v1` reports, also include:
-
-- `Row/scoring verdict`: row count, valid/scorable rows, label-lock status,
-  public-history leakage checks, score-report support, and which active-plan
-  gate the bundle does or does not satisfy.
-- `Row quality`: archived rows, non-excluded rows, scorable rows by layer,
-  partial/excluded row reasons, and contract failures.
-- `Legibility provenance`: seed/reset records, active actor count, condition,
-  scenario family coverage, provider/cost guard, declaration refs, and
-  environment blockers.
-- `Separation statement`: `observed_delta` is runtime evidence, not actor
-  `expected_outcome`, provider rationale, report prose, or predictor output.
-
-## Evidence Rules
-
-Prefer evidence in this order:
-
-1. Runtime evidence artifacts with verifier-backed world, inventory, container,
-   position, chat, helper-event, or tool-result mutation.
-2. `transition-row/v1`, `legibility-session/v1`, public-history, score-report,
-   seed/reset, natural-spawn validation, and visual audit artifacts when
-   relevant.
-3. Provider input/output snapshots for what the model saw and emitted.
-4. Review-summary markdown as an index, not as the source of truth.
-5. Human-visible notes from the user.
-
-Do not count provider prose, memory notes, `wait`, repeated observation, or
-screenshots alone as physical/social success.
-
-## Forbidden Claims
-
-Do not claim these unless artifacts explicitly prove them:
-
-- leaderboard result;
-- research conclusion;
-- model superiority;
-- prediction-prior lift;
-- durable society/sociality;
-- block identity from pixels;
-- progress from animation or movement only;
-- provider budget safety without preflight and usage evidence.
-- legibility/prediction lift from a bundle with missing label locks,
-  `predicted_delta` inside rows, failed public-history leakage checks, missing
-  support counts, or score rows joined before labels were locked.
-
-When in doubt, say what the run recorded and what remains unproven.
-
-## Reference Files
-
-| File | Read when | Contents |
+| Claim | Required source | Reason to withhold |
 | --- | --- | --- |
-| `references/legibility-session-reporting.md` | Reporting `legibility-session/v1`, `transition-row/v1`, public-history, prediction, or score-report bundles | Required queries, claim boundaries, and common mistakes |
+| Physical change | Before and after state, verifier | Tool status alone |
+| Social response | Other actor's turn, closed window | Intent alone |
+| Visual observation | Frame and same-run runtime record | Ambiguous rendering |
+| Provider usage | Prior preflight and usage records | Missing scope or approval |
+| Prediction quality | Label locks, joined rows and support | Leakage or invalid order |
 
-## Related Skills
+For transition rows and scored sessions, follow the
+[legibility reporting guide](references/legibility-session-reporting.md).
+Check seed/reset records, scenario coverage, exclusions, support by layer,
+public history and the experiment declaration. Require labels locked before
+the prediction join by `row_id`. A missing, empty or premature prediction
+set requires `prediction_comparison: withhold` even when file checks pass.
+A `ready_for_review` result still needs human interpretation of support. Keep `observed_delta` independent of `expected_outcome`.
 
-- Use `provider-quota-preflight` before provider-backed reruns or comparisons.
-- Use `minecraft-agent-runtime-review` when the report depends on behavior-loop
-  diagnosis, action-skill matrix results, or visual artifact interpretation.
-- Use `minecraft-research-value-harness` before turning a report into a research
-  direction or paper claim.
+Use `results-report` when available for paired model comparisons. Otherwise
+show matched rows, changes in each direction, exclusions and denominators.
+Use `copydesk` for language edits. Keep evidence references and limitations
+attached to each claim. Name one next observation or repair. Consult
+`minecraft-research-value-harness` before making a research claim.

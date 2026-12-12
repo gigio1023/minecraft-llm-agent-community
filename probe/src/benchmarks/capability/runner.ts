@@ -136,6 +136,7 @@ export type RunCapabilityCaseInput = {
   outDir: string;
   providerId?: SocialCycleProviderId;
   model?: string;
+  preflightPath?: string;
   seed?: string;
   actorId?: string;
   /** When omitted, defaults offline for deterministic/scripted providers. */
@@ -687,6 +688,7 @@ export async function runCapabilityCase(
       cycles,
       maxActionsPerCycle,
       reportPath: rawReportPath,
+      preflightPath: input.preflightPath,
       connectToWorld,
       actorWorkspaceRootDir: actorWorkspacePath,
       isolateWorkspace: false,
@@ -725,6 +727,10 @@ export async function runCapabilityCase(
     });
   } finally {
     clearTimeout(caseDeadlineTimer);
+  }
+
+  if (socialResult.report.provider_preflight_error) {
+    throw new CapabilityRunnerError(socialResult.report.provider_preflight_error);
   }
 
   const actorDir = path.join(

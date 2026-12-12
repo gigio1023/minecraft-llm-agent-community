@@ -1,6 +1,7 @@
 #!/usr/bin/env bun
 import fs from "node:fs";
 import path from "node:path";
+import { resolveReportWorkspace } from "../../shared/reportWorkspace.ts";
 
 function usage() {
   console.error("usage: summarize-social-cycle-report.ts <social-cycle-report.json>");
@@ -58,13 +59,12 @@ function safeRelativeRef(ref) {
 
 const absoluteReportPath = path.resolve(reportPath);
 const report = readJson(absoluteReportPath);
-const reportDir = path.dirname(absoluteReportPath);
-const actorWorkspaceRoot = typeof report.actor_workspace_root_dir === "string"
-  ? (path.isAbsolute(report.actor_workspace_root_dir)
-    ? path.resolve(report.actor_workspace_root_dir)
-    : path.resolve(reportDir, report.actor_workspace_root_dir))
-  : path.resolve(reportDir, "../data/actors/social-runs", report.run_id ?? "");
-const actorDir = path.join(actorWorkspaceRoot, report.actor_id ?? "");
+const { archiveRelocation, actorWorkspaceRoot, actorDir } =
+  resolveReportWorkspace(absoluteReportPath, report);
+if (!archiveRelocation.valid || !actorDir) {
+  console.error(`Invalid archive relocation: ${archiveRelocation.errors.join(", ")}`);
+  process.exit(1);
+}
 
 const refStats = {
   total_refs: 0,

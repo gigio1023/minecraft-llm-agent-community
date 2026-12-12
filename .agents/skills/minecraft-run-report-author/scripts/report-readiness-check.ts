@@ -3,7 +3,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
+import { resolveReportWorkspace, resolveRepositoryRef } from "../../shared/reportWorkspace.ts";
+import { joinPredictionsAfterLabelLock } from "../../../../probe/src/legibility/scoring.ts";
 import { fileURLToPath } from "node:url";
 
 function usage() {
@@ -15,7 +16,7 @@ function readJson(filePath) {
 }
 
 function resolveMaybe(baseDir, ref) {
-  if (!ref || typeof ref !== "string") {
+  if (!baseDir || !ref || typeof ref !== "string") {
     return null;
   }
   if (path.isAbsolute(ref)) {
@@ -88,119 +89,6 @@ function isRecord(value) {
   return Boolean(value && typeof value === "object" && !Array.isArray(value));
 }
 
-function findRepositoryRoot(startDir) {
-  let current = path.resolve(startDir);
-  while (true) {
-    if (fs.existsSync(path.join(current, "SPEC.md")) &&
-      fs.existsSync(path.join(current, "project-docs"))) {
-      return current;
-    }
-    const parent = path.dirname(current);
-    if (parent === current) {
-      return null;
-    }
-    current = parent;
-  }
-}
-
-function resolveRepositoryRef(repoRoot, ref) {
-  if (!repoRoot || typeof ref !== "string" || ref.length === 0 || path.isAbsolute(ref)) {
-    return null;
-  }
-  const resolved = path.resolve(repoRoot, ref);
-  const relative = path.relative(repoRoot, resolved);
-  if (relative === "" || (!relative.startsWith("..") && !path.isAbsolute(relative))) {
-    return resolved;
-  }
-  return null;
-}
-
-function sha256File(filePath) {
-  return createHash("sha256").update(fs.readFileSync(filePath)).digest("hex");
-}
-
-function readArchiveRelocation({ reportPath, reportDir, report, repoRoot }) {
-  const sidecarPath = path.join(reportDir, "report-archive-relocation.json");
-  if (!fs.existsSync(sidecarPath)) {
-    return {
-      present: false,
-      sidecar_path: sidecarPath,
-      valid: true,
-      errors: [],
-      archived_actor_workspace_root: null,
-      approved_preflight_path: null,
-      value: null
-    };
-  }
-  const errors = [];
-  let value = null;
-  try {
-    value = readJson(sidecarPath);
-  } catch (error) {
-    errors.push(`cannot parse sidecar: ${error instanceof Error ? error.message : String(error)}`);
-  }
-  if (!isRecord(value)) {
-    errors.push("sidecar must be a JSON object");
-  } else {
-    const allowedKeys = new Set([
-      "schema",
-      "created_at",
-      "report_ref",
-      "report_sha256",
-      "original_actor_workspace_root",
-      "archived_actor_workspace_root_ref",
-      "approved_preflight_ref"
-    ]);
-    const extraKeys = Object.keys(value).filter((key) => !allowedKeys.has(key));
-    if (extraKeys.length > 0) {
-      errors.push(`unknown sidecar fields: ${extraKeys.join(", ")}`);
-    }
-    if (value.schema !== "report-archive-relocation/v1") {
-      errors.push("schema must be report-archive-relocation/v1");
-    }
-    if (typeof value.created_at !== "string" || !Number.isFinite(Date.parse(value.created_at))) {
-      errors.push("created_at must be an ISO date-time");
-    }
-  }
-  const reportRefPath = isRecord(value)
-    ? resolveRepositoryRef(repoRoot, value.report_ref)
-    : null;
-  const archivedActorWorkspaceRoot = isRecord(value)
-    ? resolveRepositoryRef(repoRoot, value.archived_actor_workspace_root_ref)
-    : null;
-  const approvedPreflightPath = isRecord(value)
-    ? resolveRepositoryRef(repoRoot, value.approved_preflight_ref)
-    : null;
-  if (!repoRoot) {
-    errors.push("repository root could not be found");
-  }
-  if (!reportRefPath || path.resolve(reportRefPath) !== path.resolve(reportPath)) {
-    errors.push("report_ref must resolve to the checked report inside the repository");
-  }
-  if (!archivedActorWorkspaceRoot) {
-    errors.push("archived_actor_workspace_root_ref must be a repository-relative path");
-  }
-  if (!approvedPreflightPath) {
-    errors.push("approved_preflight_ref must be a repository-relative path");
-  }
-  if (isRecord(value) && value.original_actor_workspace_root !== report.actor_workspace_root_dir) {
-    errors.push("original_actor_workspace_root must match the raw report");
-  }
-  if (isRecord(value) &&
-    (typeof value.report_sha256 !== "string" || value.report_sha256 !== sha256File(reportPath))) {
-    errors.push("report_sha256 does not match the raw report bytes");
-  }
-  return {
-    present: true,
-    sidecar_path: sidecarPath,
-    valid: errors.length === 0,
-    errors,
-    archived_actor_workspace_root: archivedActorWorkspaceRoot,
-    approved_preflight_path: approvedPreflightPath,
-    value
-  };
-}
-
 function inspectApprovedPreflight(filePath) {
   if (!filePath || !fs.existsSync(filePath)) {
     return { path: filePath, valid: false, reason: "missing" };
@@ -229,9 +117,8 @@ function allLeakageChecksPassed(publicHistory) {
   if (!checks || typeof checks !== "object") {
     return false;
   }
-  return Object.values(checks)
-    .filter((value) => value && typeof value === "object" && "status" in value)
-    .every((value) => value.status === "passed");
+  return ["identity_permutation", "prompt_shape", "private_field_scan"]
+    .every((key) => checks[key]?.status === "passed");
 }
 
 function buildOutput({ jsonMode, result, checks, summarizer }) {
@@ -239,6 +126,7 @@ function buildOutput({ jsonMode, result, checks, summarizer }) {
     ? JSON.stringify(result, null, 2)
     : [
       `Report readiness: ${result.final_status}`,
+      ...(result.prediction_comparison ? [`Prediction comparison: ${result.prediction_comparison}`] : []),
       ...checks.map((check) => {
         const detail = Array.isArray(check.detail) && check.detail.length > 0
           ? ` (${check.detail.length} issue(s))`
@@ -256,7 +144,7 @@ function checkLegibilitySessionReadiness({ artifactPath, artifactDir, session, j
   const predictions = readSiblingJson(artifactDir, "predictions.json");
   const scoreReport = readSiblingJson(artifactDir, "score-report.json");
   const missingLabelLocks = rows
-    .filter((row) => typeof row?.timestamps?.label_locked_at !== "string")
+    .filter((row) => !Number.isFinite(Date.parse(row?.timestamps?.label_locked_at)))
     .map((row) => row?.row_id ?? "<missing-row-id>");
   const rowsWithPredictedDelta = rows
     .filter((row) => recursivelyHasKey(row, "predicted_delta"))
@@ -271,6 +159,30 @@ function checkLegibilitySessionReadiness({ artifactPath, artifactDir, session, j
       || !row?.observed_delta?.physical?.classes
     )
     .map((row) => row?.row_id ?? "<missing-row-id>");
+  // Recheck every archived prediction against the same lock and row rules as the scorer.
+  let joinError = null;
+  if (predictions.value && !Array.isArray(predictions.value)) {
+    joinError = "predictions.json must contain an array";
+  } else if (predictions.value?.length) {
+    try {
+      const joined = joinPredictionsAfterLabelLock({
+        declaration: declaration.value,
+        publicHistory: publicHistory.value,
+        rows,
+        predictions: predictions.value
+      });
+      if (scoreReport.value) {
+        const scoredAt = Date.parse(scoreReport.value.scored_at);
+        if (joined.length !== scoreReport.value.joined_prediction_count) {
+          joinError = "joined_prediction_count differs from the archived predictions";
+        } else if (!Number.isFinite(scoredAt) || joined.some((row) => scoredAt < Date.parse(row.created_at))) {
+          joinError = "score time must cover every joined prediction";
+        }
+      }
+    } catch (error) {
+      joinError = error instanceof Error ? error.message : String(error);
+    }
+  }
   const actorRoutes = Array.isArray(session.actor_routes) ? session.actor_routes : [];
   const providerBacked = actorRoutes.some((route) => {
     const providerId = route?.provider_id ?? "";
@@ -345,6 +257,12 @@ function checkLegibilitySessionReadiness({ artifactPath, artifactDir, session, j
       detail: scoreReport.value?.row_count ?? "missing"
     },
     {
+      name: "predictions_after_label_lock",
+      status: joinError ? (publishableMode ? "failed" : "warning")
+        : predictions.value?.length ? "passed" : "not_applicable",
+      detail: joinError ?? predictions.value?.length ?? 0
+    },
+    {
       name: "score_report_joined_predictions",
       status: scoreReport.value
         ? scoreReport.value.joined_prediction_count > 0 ? "passed" : "warning"
@@ -366,6 +284,8 @@ function checkLegibilitySessionReadiness({ artifactPath, artifactDir, session, j
   const result = {
     schema: "minecraft-run-report-readiness/v1",
     report_path: artifactPath,
+    prediction_comparison: predictions.value?.length && !failed.length && !warnings.length
+      ? "ready_for_review" : "withhold",
     generated_at: (now ?? new Date()).toISOString(),
     provider_backed: Boolean(providerBacked),
     publishable_mode: publishableMode,
@@ -403,7 +323,6 @@ export function checkReportReadiness(argv, options = {}) {
   const reportPath = path.resolve(cwd, reportArg);
   const reportDir = path.dirname(reportPath);
   const report = readJson(reportPath);
-  const repoRoot = options.repoRoot ?? findRepositoryRoot(reportDir);
 
   if (report.schema === "legibility-session/v1") {
     return checkLegibilitySessionReadiness({
@@ -416,34 +335,22 @@ export function checkReportReadiness(argv, options = {}) {
     });
   }
 
-  const archiveRelocation = readArchiveRelocation({
-    reportPath,
-    reportDir,
-    report,
-    repoRoot
-  });
-  const originalActorWorkspaceRoot = resolveMaybe(
-    reportDir,
-    report.actor_workspace_root_dir ?? path.join("..", "data", "actors", "social-runs", report.run_id ?? "")
-  );
-  const actorWorkspaceRoot = archiveRelocation.present && archiveRelocation.valid
-    ? archiveRelocation.archived_actor_workspace_root
-    : originalActorWorkspaceRoot;
-  const actorDir = path.join(actorWorkspaceRoot ?? "", report.actor_id ?? "");
+  const { repoRoot, archiveRelocation, originalActorWorkspaceRoot, actorWorkspaceRoot, actorDir } =
+    resolveReportWorkspace(reportPath, report, options.repoRoot);
 
   const cycles = Array.isArray(report.cycles) ? report.cycles : [];
-  const evidenceRefs = cycles.flatMap((cycle) => cycle.evidence_refs ?? []);
-  const providerInputRefs = cycles.flatMap((cycle) => cycle.provider_input_refs ?? []);
-  const providerOutputRefs = cycles.flatMap((cycle) => cycle.provider_output_refs ?? []);
+  const actions = cycles.flatMap((cycle) => [
+    cycle, ...(Array.isArray(cycle.action_attempts) ? cycle.action_attempts : [])
+  ]);
+  const evidenceRefs = actions.flatMap((action) => stringRefs(action?.action_ref, action?.evidence_refs));
+  const providerInputRefs = actions.flatMap((action) => stringRefs(action?.provider_input_refs));
+  const providerOutputRefs = actions.flatMap((action) => stringRefs(action?.provider_output_refs));
   const visualCaptures = Array.isArray(report.visual_evidence?.captures)
     ? report.visual_evidence.captures
     : [];
-  const transitionRowRefs = cycles.flatMap((cycle) => [
-    ...stringRefs(cycle.transition_row_ref, cycle.transition_row_refs),
-    ...(Array.isArray(cycle.action_attempts)
-      ? cycle.action_attempts.flatMap((attempt) => stringRefs(attempt?.transition_row_ref, attempt?.transition_row_refs))
-      : [])
-  ]);
+  const transitionRowRefs = actions.flatMap((action) =>
+    stringRefs(action?.transition_row_ref, action?.transition_row_refs)
+  );
   const transitionBatchAuditRefs = stringRefs(
     report.transition_row_batch_audit_ref,
     report.transition_row_batch_audit_refs,
@@ -478,7 +385,7 @@ export function checkReportReadiness(argv, options = {}) {
   const missingResearchDeclarationRefs = researchDeclarationRefs.filter((ref) => !refExistsInScopes(ref, refScopes));
 
   const providerId = report.provider?.provider_id ?? "";
-  const providerBacked = providerId && !providerId.startsWith("deterministic") && providerId !== "builtin-planner";
+  const providerBacked = providerId && !providerId.startsWith("deterministic") && providerId !== "builtin-planner" && providerId !== "scripted-social";
   const reportPreflightRefs = [
     ...(Array.isArray(report.preflight_refs) ? report.preflight_refs : []),
     ...(Array.isArray(report.provider_preflight_refs) ? report.provider_preflight_refs : []),
@@ -496,7 +403,7 @@ export function checkReportReadiness(argv, options = {}) {
   });
   const resolvedPreflightPaths = [
     ...resolvedReportPreflights,
-    ...(archiveRelocation.approved_preflight_path
+    ...(archiveRelocation.valid && archiveRelocation.approved_preflight_path
       ? [archiveRelocation.approved_preflight_path]
       : [])
   ];
@@ -519,7 +426,8 @@ export function checkReportReadiness(argv, options = {}) {
       status: existsMaybe(actorWorkspaceRoot) ? "passed" : "warning",
       detail: {
         selected: actorWorkspaceRoot,
-        source: archiveRelocation.present && archiveRelocation.valid ? "archive_relocation" : "raw_report",
+        source: !archiveRelocation.valid ? "invalid_relocation"
+          : archiveRelocation.present ? "archive_relocation" : "raw_report",
         original: originalActorWorkspaceRoot
       }
     },

@@ -1,16 +1,10 @@
 ---
 name: minecraft-agent-runtime-review
 description: >
-  Review real Minecraft LLM agent runs from transcript files, canonical runtime
-  artifacts, social-cycle reports, actor workspaces, logs, Langfuse traces,
-  human-visible behavior notes, and code diffs, then infer concrete
-  implementation flaws and next fixes. Use for prompts like "review this agent
-  run", "extract implementation insights from the run", "analyze the NPC
-  behavior loop", "review the 100-cycle result", "why did the NPC stall?",
-  "the matrix broke at 12/12", "collectLogs stopped at 3/4", "the screenshots
-  look wrong", "review visual evidence", or "use Langfuse traces to propose
-  runtime fixes" after Minecraft runtime, action-skill, Actor Turn, generated
-  Mineflayer, social-cycle runs, or embodied co-actor legibility session runs.
+  Diagnose a stalled or misleading Minecraft LLM agent run from reports,
+  action records, traces, screenshots and before/after evidence. Use for
+  runtime reviews, action skill failures, NPC behavior loops and 실행 기록 분석.
+  Use minecraft-run-report-author for publication decisions.
 ---
 
 # Minecraft Agent Runtime Review
@@ -32,9 +26,14 @@ the repo term **action skill**.
    bun run .agents/skills/minecraft-agent-runtime-review/scripts/summarize-social-cycle-report.ts <report.json>
    ```
 
-4. Reconstruct the actual behavior loop. Include what the human saw, for
-   example "pretends to chop", "walks away in one direction", or "keeps retrying
-   empty space".
+   For a moved archive, keep the report bytes intact. The summarizer and
+   readiness check use the same `report-archive-relocation.json` beside the
+   report. Stop on a hash or path mismatch and locate the matching archive.
+
+4. Compare the state before the action, the observed change, the verifier
+   and the final label. A collection status with unchanged inventory cannot
+   prove pickup. A later inventory increase requires its own observation.
+   Record missing observations as unknown and retain conflicting user reports.
 5. Build an evidence table: actor, task, observation before/after, tool call,
    tool result, verification, timeout/stall/reconnect evidence, final label, and
    behavior mismatch.
@@ -180,49 +179,9 @@ Do not count these as success by themselves:
 
 ### 3. Classify The Failure
 
-Prefer concrete classifications:
-- `tool-evidence-gap`: tool cannot report the state needed to verify itself.
-- `verification-gap`: evidence exists but verifier ignores it or accepts a weak
-  proxy.
-- `provider-repeat`: provider keeps proposing an action after failed evidence.
-- `runtime-label-bug`: final status misrepresents a stall or failed task.
-- `setup-path-bug`: server, RCON, auth, spawn, or port setup blocked the run.
-- `artifact-gap`: transcript cannot explain what changed or why.
-- `visual-evidence-gap`: screenshots exist but are obstructed, renderer-skewed,
-  or not cross-checked against world-state artifacts.
-- `product-objective-gap`: runtime status passed and some mutations happened,
-  but the human-facing objective was not achieved in a plausible form.
-- `tool-contract-conversion-gap`: Actor Turn selected a useful logical path, but
-  tool-call parsing, candidate schema, repair, verifier, or runtime contract
-  prevented it from becoming executable behavior.
-- `camera-obstruction-gap`: the bot-view screenshot is dominated by leaves,
-  blocks, water, UI artifacts, or self-occlusion, so it cannot answer the user's
-  visual question without a second camera or block evidence.
-- `skill-ownership-gap`: per-agent action skill metadata exists but is not used
-  to shape proposals or responsibilities.
-- `skill-creation-gap`: a proposed learned/derived action skill lacks evidence,
-  primitive contracts, verifier, lifecycle state, or safe promotion boundaries.
-- `primitive-control-gap`: the tool combines targeting, movement, action, and
-  pickup without enough local guards, cancellation, or drift checks.
-- `target-selection-gap`: the tool chose a target that was too high, too far,
-  stale, unreachable, or unrelated to the current task.
-- `fixture-gap`: live fixture setup creates stale, high, unloaded, or
-  cross-run-contaminated world state.
-- `pickup-race`: the block was removed but the dropped item entered inventory
-  later than the primitive or verifier expected.
-- `current-run-proof-gap`: a historical transcript or single-skill pass exists,
-  but the full implemented action-skill matrix does not pass in the current run.
-- `loop-constriction`: observations produce actions, but choices collapse into a
-  narrow subset such as observe/collect/craft/place despite a broader action
-  surface.
-- `state-consolidation-gap`: runtime evidence proves a world/inventory/container
-  change, but settlement state, checklist, memory, or relationship state does
-  not absorb it.
-- `harness-narrowing`: prompts, fixtures, allowed actions, success criteria, or
-  deterministic tests over-shape behavior so the NPC optimizes the harness
-  instead of using the Mineflayer body broadly.
-- `social-surface-gap`: a social-cycle run has little or no visible actor,
-  `say`, shared-storage, relationship, obligation, or conversation evidence.
+Use [failure types](references/failure-types.md) to classify the first
+mismatch between the recorded state change and the final verdict. Keep
+unresolved causes open until an observation distinguishes them.
 
 ### 4. Turn Review Into Code Work
 

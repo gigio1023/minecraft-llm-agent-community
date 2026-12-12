@@ -26,6 +26,7 @@ import {
   type EvidenceTraceEntry
 } from "./types.js";
 import {
+  ACTION_SKILL_AUTHORING_HELPER_API_VERSION,
   mineflayerActionSkillHelperNames
 } from "./mineflayerCodegenSkill.js";
 import { validateSourceEvidenceBundle } from "./sourceEvidenceBundleValidator.js";
@@ -808,8 +809,8 @@ export function validateActorTurnExecutionDraft(
       errors.push("ActorTurnExecutionDraft.source_language must be typescript");
     }
     assertString(value, "source", "ActorTurnExecutionDraft", errors);
-    if (value.helper_api_version !== "mineflayer-action-skill-helper/v1") {
-      errors.push("ActorTurnExecutionDraft.helper_api_version must be mineflayer-action-skill-helper/v1");
+    if (value.helper_api_version !== ACTION_SKILL_AUTHORING_HELPER_API_VERSION) {
+      errors.push(`ActorTurnExecutionDraft.helper_api_version must be ${ACTION_SKILL_AUTHORING_HELPER_API_VERSION}`);
     }
     validateKnownStringArray(
       value,

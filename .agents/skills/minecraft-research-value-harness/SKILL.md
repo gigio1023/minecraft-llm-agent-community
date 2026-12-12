@@ -1,39 +1,36 @@
 ---
 name: minecraft-research-value-harness
 description: >
-  Judge and design meaningful research directions for this Minecraft LLM-agent
-  project before implementation. Use for prompts about "research direction",
-  "research gap", "paper-worthy", "experiment design", "legibility",
-  "co-actor", "observer prediction", "논문감", "연구 가치", "실험 설계",
-  "유의미한 연구 주제", capability benchmarks, goal continuity, phenomenon
-  discovery, or historical WAM/F-native/F-loop/F-society/V3 plans that need
-  re-evaluation under the current active plan. Trigger when a plan hides
-  behind verified/structured/validated instead of proving a substantive claim.
+  Assess a Minecraft LLM agent research question or experiment design against
+  prior knowledge, actor competence and alternative explanations. Use for
+  research direction, paper-worthiness, phenomenon discovery, 연구 가치,
+  실험 설계 and 논문감. Route completed run diagnosis to minecraft-agent-runtime-review.
 ---
 
 # Minecraft Research Value Harness
 
-Use this skill to decide whether a proposed Minecraft agent direction is a real
-research target, a weak slogan, ordinary engineering hygiene, a discovery-stage
-phenomenon, or substrate work under the capability-gated social sandbox.
+## Decision before a paid run
 
-This is an **agent skill** for research judgment. It is not a runtime action
-skill, benchmark runner, paper generator, or permission for model text to bypass
-runtime authority.
+1. Which baseline could explain the result? For cooperation, hold the task,
+   initial state and budget fixed and remove the other actor. If the same
+   outcome remains possible, completion alone cannot establish cooperation.
+2. Which independent observation separates the explanations? Record the
+   other actor's subsequent response and the relevant state change over a
+   defined window. Keep the actor's expected outcome separate.
+3. What observation would defer the claim? If the response window never
+   closed or an individual lacked the required capability, record the gap
+   and identify a smaller diagnostic. Preserve negative cases. Exploratory
+   runs can continue while a causal interpretation remains open.
 
 ## Quick Start
 
 1. Read the active central plan:
    `project-docs/research/current-spine/central-plan-capability-gated-social-sandbox.md`.
-   (The V3 lived-vs-told and V2 co-actor legibility plans are superseded audit
-   trail.)
 2. Read `references/protocol.md` for the end-to-end workflow.
 3. If the task asks "is this paper-worthy?", "what is the research gap?", or
    "what experiment should we run?", read `references/research-value-rubric.md`.
-4. If the task concerns Minecraft, Mineflayer code generation, action generation,
-   LLM Minecraft prior knowledge, historical WAM/F-native/F-loop/F-society
-   plans, or current co-actor legibility preflight, read
-   `references/minecraft-specific-pressure.md`.
+4. For project-specific baselines, prior knowledge or action generation,
+   read `references/minecraft-specific-pressure.md`.
 5. If current literature or papers matter, use web search and the installed `hf`
    CLI as described in `references/source-and-hf-research.md`.
 6. Produce the requested artifact using `references/artifact-templates.md`:
@@ -59,7 +56,7 @@ Use the verdict labels exactly:
 
 - `kill`: not a research claim yet.
 - `defer`: interesting but not testable now.
-- `substrate-first`: blocked on truthful 2-3 actor legibility substrate.
+- `substrate-first`: missing competence, continuity or independent evidence.
 - `preflight-ready`: the substrate exists and the candidate can enter a narrow
   active-plan preflight.
 - `headline-candidate`: evidence after preflight supports choosing it.
@@ -107,6 +104,14 @@ Use the verdict labels exactly:
 - If a model-generated review approves the idea, still run baseline pressure and
   execution-collapse analysis. Optimistic research self-evaluation is a known
   failure mode.
-- Historical WAM/F-native/F-loop/F-society/lived-vs-told names are translation
-  inputs, not active contribution labels. Reuse a mechanism only when the active
-  plan or a selected controlled follow-up re-derives its need.
+
+## Historical plans
+
+| Historical label | Mechanism to reconsider under the active plan |
+| --- | --- |
+| WAM, F-native, F-loop, F-society | Action and consequence measurement |
+| V2 co-actor legibility | Independent observation of another actor |
+| V3 lived-vs-told | Effect of interaction history |
+
+Reuse a mechanism only when the current hypothesis needs it. Prior plan
+names confer no approval for a run.

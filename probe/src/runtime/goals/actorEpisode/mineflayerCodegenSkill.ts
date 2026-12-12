@@ -3,6 +3,9 @@ import path from "node:path";
 
 import type { MineflayerCodegenSkillProjection } from "./types.js";
 
+export const ACTION_SKILL_AUTHORING_HELPER_API_VERSION =
+  "mineflayer-action-skill-helper/v1" as const;
+
 export const mineflayerActionSkillHelperNames = [
   "position",
   "inventoryItems",
@@ -37,6 +40,38 @@ export const mineflayerCodegenSkillRef =
 export const mineflayerCodegenUpstreamRef =
   "PrismarineJS/mineflayer@03eba44f" as const;
 
+const helperParameters: Record<typeof mineflayerActionSkillHelperNames[number], string> = {
+  position: "",
+  inventoryItems: "",
+  observe: "options?",
+  wait: "{ durationMs }",
+  collectLogs: "targetCount?",
+  mineBlock: "blockName, targetCount?, searchDistance?",
+  craftItem: "itemName",
+  craftWithTable: "itemName",
+  consumeItem: "itemName",
+  placeBlock: "itemName, targetPosition",
+  buildPattern: "args",
+  say: "text",
+  mineflayer: "method, args"
+};
+
+/** Render the exact contract the candidate validator accepts in this checkout. */
+function renderHelperContract(): string {
+  return [
+    "## Runtime helper contract",
+    "",
+    "| Field | Value |",
+    "| --- | --- |",
+    `| helper_api_version | ${ACTION_SKILL_AUTHORING_HELPER_API_VERSION} |`,
+    `| Upstream reference | ${mineflayerCodegenUpstreamRef} |`,
+    `| Bounded methods | ${boundedMineflayerMethodNames.join(", ")} |`,
+    "",
+    ...mineflayerActionSkillHelperNames.map((name) => `- ctx.${name}(${helperParameters[name]})`),
+    ""
+  ].join("\n");
+}
+
 function readMineflayerCodegenSkillMarkdown() {
   const candidatePaths = [
     path.resolve(process.cwd(), mineflayerCodegenSkillRef),
@@ -48,7 +83,7 @@ function readMineflayerCodegenSkillMarkdown() {
       `Mineflayer codegen agent skill file is required but missing: ${mineflayerCodegenSkillRef}`
     );
   }
-  return readFileSync(skillPath, "utf8");
+  return `${readFileSync(skillPath, "utf8").trimEnd()}\n\n${renderHelperContract()}`;
 }
 
 export function buildMineflayerCodegenSkillProjection(): MineflayerCodegenSkillProjection {
@@ -58,7 +93,7 @@ export function buildMineflayerCodegenSkillProjection(): MineflayerCodegenSkillP
     skill_markdown: readMineflayerCodegenSkillMarkdown(),
     upstream_ref: mineflayerCodegenUpstreamRef,
     applies_when: "outer Actor Turn selected author_mineflayer_action",
-    helper_api_version: "mineflayer-action-skill-helper/v1",
+    helper_api_version: ACTION_SKILL_AUTHORING_HELPER_API_VERSION,
     allowed_ctx_helpers: [...mineflayerActionSkillHelperNames],
     bounded_mineflayer_methods: [...boundedMineflayerMethodNames],
     output_schema_rules: [

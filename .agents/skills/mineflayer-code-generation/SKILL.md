@@ -9,12 +9,12 @@ description: >
 
 # Mineflayer Code Generation
 
-This skill is for one runtime path only: Actor Turn
-`author_mineflayer_action`.
+Use this agent skill only for the Actor Turn `author_mineflayer_action` path.
 
-The goal is not raw eval or a hidden planner. The goal is a small,
-schema-bound, actor-owned behavior candidate that can be trialed through the
-runtime, recorded as evidence, and later promoted only after lifecycle checks.
+Check visible Action Cards first. A missing input or an unmet prerequisite
+calls for the corresponding existing action. Author only a missing behavior
+with enough observed inputs for a bounded trial. Promotion requires evidence
+and a separate lifecycle decision.
 
 ## Required Output Shape
 
@@ -35,7 +35,7 @@ The provider output must include:
   `input_schema.properties`.
 - `source_language`: exactly `typescript`.
 - `source`: TypeScript source defining `export async function run(ctx, params)`.
-- `helper_api_version`: exactly `mineflayer-action-skill-helper/v1`.
+- `helper_api_version`: copy the exact value from the runtime helper contract.
 - `helper_allowlist`: only helpers the source actually calls.
 - `timeout_ms`: bounded trial timeout.
 - `verifier`: the evidence the runtime should check after trial. Prefer
@@ -69,34 +69,11 @@ Generated source must not use:
 
 ## Helper API
 
-Allowed direct helpers:
-
-- `ctx.position()`
-- `ctx.inventoryItems()`
-- `ctx.observe(options?)`
-- `ctx.wait({ durationMs })`
-- `ctx.collectLogs(targetCount?)`
-- `ctx.mineBlock(blockName, targetCount?, searchDistance?)`
-- `ctx.craftItem(itemName)`
-- `ctx.craftWithTable(itemName)`
-- `ctx.consumeItem(itemName)`
-- `ctx.placeBlock(itemName, targetPosition)`
-- `ctx.buildPattern(args)`
-- `ctx.say(text)`
-- `ctx.mineflayer(method, args)`
-
-`ctx.mineflayer(method, args)` is a bounded bridge, not raw bot access.
-Supported methods:
-
-- `lookAt`
-- `lookAtNearestBlock`
-- `setControlState`
-- `clearControlStates`
-- `swingArm`
-- `equipByName`
-- `activateItem`
-- `deactivateItem`
-- `chat`
+The runtime appends the helper signatures, bounded methods and API version to
+this agent skill from `mineflayerCodegenSkill.ts`. Use those values for the
+current checkout. When reviewing offline, inspect the same module and the
+candidate validator before accepting a helper. Reject unsupported helpers
+before a trial. Never infer an allowed method from the upstream API.
 
 Prefer higher-level helpers when they express the behavior. Use
 `ctx.mineflayer(...)` only for short interactions that existing helpers do not

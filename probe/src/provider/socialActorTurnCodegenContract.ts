@@ -11,6 +11,7 @@ import type {
   JsonValue
 } from "../runtime/goals/actorEpisode/index.js";
 import {
+  ACTION_SKILL_AUTHORING_HELPER_API_VERSION,
   buildMineflayerCodegenSkillProjection,
   mineflayerActionSkillHelperNames
 } from "../runtime/goals/actorEpisode/index.js";
@@ -101,7 +102,7 @@ export const mineflayerCodegenProviderSchema = {
             },
             helper_api_version: {
               type: "string",
-              enum: ["mineflayer-action-skill-helper/v1"]
+              enum: [ACTION_SKILL_AUTHORING_HELPER_API_VERSION]
             },
             helper_allowlist: {
               type: "array",
