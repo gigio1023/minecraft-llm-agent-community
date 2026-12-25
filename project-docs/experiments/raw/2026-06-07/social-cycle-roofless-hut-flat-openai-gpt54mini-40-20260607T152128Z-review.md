@@ -70,84 +70,84 @@
 
 ### cycle-0030 cycle_end
 
-![cycle-0030 cycle_end](/Users/naem1023/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0030-cycle-end.png)
+![cycle-0030 cycle_end](~/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0030-cycle-end.png)
 
 - image_ref: `visual-evidence/cycle-0030-cycle-end.png`
 - artifact_ref: `visual-evidence/cycle-0030-cycle-end.json`
 
 ### cycle-0031 cycle_end
 
-![cycle-0031 cycle_end](/Users/naem1023/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0031-cycle-end.png)
+![cycle-0031 cycle_end](~/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0031-cycle-end.png)
 
 - image_ref: `visual-evidence/cycle-0031-cycle-end.png`
 - artifact_ref: `visual-evidence/cycle-0031-cycle-end.json`
 
 ### cycle-0032 cycle_end
 
-![cycle-0032 cycle_end](/Users/naem1023/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0032-cycle-end.png)
+![cycle-0032 cycle_end](~/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0032-cycle-end.png)
 
 - image_ref: `visual-evidence/cycle-0032-cycle-end.png`
 - artifact_ref: `visual-evidence/cycle-0032-cycle-end.json`
 
 ### cycle-0033 cycle_end
 
-![cycle-0033 cycle_end](/Users/naem1023/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0033-cycle-end.png)
+![cycle-0033 cycle_end](~/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0033-cycle-end.png)
 
 - image_ref: `visual-evidence/cycle-0033-cycle-end.png`
 - artifact_ref: `visual-evidence/cycle-0033-cycle-end.json`
 
 ### cycle-0034 cycle_end
 
-![cycle-0034 cycle_end](/Users/naem1023/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0034-cycle-end.png)
+![cycle-0034 cycle_end](~/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0034-cycle-end.png)
 
 - image_ref: `visual-evidence/cycle-0034-cycle-end.png`
 - artifact_ref: `visual-evidence/cycle-0034-cycle-end.json`
 
 ### cycle-0035 cycle_end
 
-![cycle-0035 cycle_end](/Users/naem1023/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0035-cycle-end.png)
+![cycle-0035 cycle_end](~/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0035-cycle-end.png)
 
 - image_ref: `visual-evidence/cycle-0035-cycle-end.png`
 - artifact_ref: `visual-evidence/cycle-0035-cycle-end.json`
 
 ### cycle-0036 cycle_end
 
-![cycle-0036 cycle_end](/Users/naem1023/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0036-cycle-end.png)
+![cycle-0036 cycle_end](~/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0036-cycle-end.png)
 
 - image_ref: `visual-evidence/cycle-0036-cycle-end.png`
 - artifact_ref: `visual-evidence/cycle-0036-cycle-end.json`
 
 ### cycle-0037 cycle_end
 
-![cycle-0037 cycle_end](/Users/naem1023/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0037-cycle-end.png)
+![cycle-0037 cycle_end](~/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0037-cycle-end.png)
 
 - image_ref: `visual-evidence/cycle-0037-cycle-end.png`
 - artifact_ref: `visual-evidence/cycle-0037-cycle-end.json`
 
 ### cycle-0038 cycle_end
 
-![cycle-0038 cycle_end](/Users/naem1023/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0038-cycle-end.png)
+![cycle-0038 cycle_end](~/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0038-cycle-end.png)
 
 - image_ref: `visual-evidence/cycle-0038-cycle-end.png`
 - artifact_ref: `visual-evidence/cycle-0038-cycle-end.json`
 
 ### cycle-0039 cycle_end
 
-![cycle-0039 cycle_end](/Users/naem1023/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0039-cycle-end.png)
+![cycle-0039 cycle_end](~/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0039-cycle-end.png)
 
 - image_ref: `visual-evidence/cycle-0039-cycle-end.png`
 - artifact_ref: `visual-evidence/cycle-0039-cycle-end.json`
 
 ### cycle-0040 cycle_end
 
-![cycle-0040 cycle_end](/Users/naem1023/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0040-cycle-end.png)
+![cycle-0040 cycle_end](~/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0040-cycle-end.png)
 
 - image_ref: `visual-evidence/cycle-0040-cycle-end.png`
 - artifact_ref: `visual-evidence/cycle-0040-cycle-end.json`
 
 ### cycle-0040 final
 
-![cycle-0040 final](/Users/naem1023/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0040-final.png)
+![cycle-0040 final](~/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-1381e729-ea13-416a-b5e2-278fd4355184/npc_b/visual-evidence/cycle-0040-final.png)
 
 - image_ref: `visual-evidence/cycle-0040-final.png`
 - artifact_ref: `visual-evidence/cycle-0040-final.json`

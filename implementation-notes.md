@@ -1,7 +1,6 @@
 # V4 Implementation Notes
 
 Branch: `codex/capability-gated-social-sandbox-v4`
-Handoff: `handoff-prompt.md` (item 5 completed in the current Goal run; refresh before successor use)
 
 ## Current focus
 

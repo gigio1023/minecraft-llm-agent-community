@@ -297,7 +297,6 @@ be documented in current handoff or audit docs, not treated as immutable spec.
 
 Current-state docs:
 
-- `project-docs/operations/handoffs/current-handoff-and-next-work.md`
 - `project-docs/operations/audits/current-architecture-and-implementation-audit.md`
 
 ## References

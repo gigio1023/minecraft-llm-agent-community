@@ -197,4 +197,3 @@ typecheck clean; docs build clean; no provider call.
 - Plan acceptance:
   `project-docs/research/current-spine/capability-gated-social-sandbox-implementation-plan.md`
 - Routing: `project-docs/orientation/agent-search-index.md` (`CAPABILITY_MANIFEST_V1_A1`)
-- Successor prompt: `handoff-prompt.md` (repo root)

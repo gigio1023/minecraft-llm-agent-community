@@ -310,7 +310,6 @@ preflight, and explicit user approval.
 
 | Path | Role |
 | --- | --- |
-| `handoff-prompt.md` | Successor packet for item 5 (failure attribution / CLI) |
 | `project-docs/research/benchmarks/capability-live-validation-repair-plan.md` | Full repair order; item 4 is this work |
 | `project-docs/experiments/curated/2026-07-11/gpt54mini-v4-live-validation/README.md` | Evidence that motivated the repairs |
 | `project-docs/research/benchmarks/v4-implementation-explanation.md` | Broader V4 implementation map |

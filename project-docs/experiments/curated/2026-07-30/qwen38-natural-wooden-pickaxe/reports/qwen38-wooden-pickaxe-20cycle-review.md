@@ -56,14 +56,14 @@
 
 ### initial initial
 
-![initial initial](/Users/gigio/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-9f443429-550b-40d4-ae46-ad3e12dc7862/npc_b/visual-evidence/initial-initial-first-person.png)
+![initial initial](~/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-9f443429-550b-40d4-ae46-ad3e12dc7862/npc_b/visual-evidence/initial-initial-first-person.png)
 
 - image_ref: `visual-evidence/initial-initial-first-person.png`
 - artifact_ref: `visual-evidence/initial-initial-first-person.json`
 
 ### cycle-0018 final
 
-![cycle-0018 final](/Users/gigio/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-9f443429-550b-40d4-ae46-ad3e12dc7862/npc_b/visual-evidence/cycle-0018-final-first-person.png)
+![cycle-0018 final](~/git/minecraft-llm-agent-community/data/actors/social-runs/social-cycle-9f443429-550b-40d4-ae46-ad3e12dc7862/npc_b/visual-evidence/cycle-0018-final-first-person.png)
 
 - image_ref: `visual-evidence/cycle-0018-final-first-person.png`
 - artifact_ref: `visual-evidence/cycle-0018-final-first-person.json`
