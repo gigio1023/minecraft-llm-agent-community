@@ -148,7 +148,6 @@ Runtime support docs live under:
 Operational docs live under:
 
 - `project-docs/operations/setup/`
-- `project-docs/operations/handoffs/`
 - `project-docs/operations/audits/`
 - `project-docs/operations/future-work/`
 - `project-docs/operations/run-reports/`

@@ -6,8 +6,7 @@ sidebar_position: 13
 
 Search token: `COMPOSER_25_SINGLE_ACTOR_LONG_TERM_DIAMOND_PLAN`.
 
-Implementation plan derived from
-[Single Actor Long-Term Diamond Handoff](./single-actor-long-term-diamond-handoff.md).
+Implementation plan for the single actor long-term diamond goal.
 Execution agent: Cursor Composer 2.5.
 
 Status: supporting evaluation plan. This is not the active social-life runtime,

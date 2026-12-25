@@ -44,7 +44,6 @@ Architecture docs read:
 - `project-docs/runtime/action-skills/action-skill-verification.md`
 - `project-docs/runtime/actor-state-and-memory/soul-life-goal-runtime-architecture.md`
 - `project-docs/runtime/actor-state-and-memory/composer-2.5-soul-life-goal-runtime-implementation-plan.md`
-- `project-docs/operations/handoffs/current-handoff-and-next-work.md`
 
 Implementation paths inspected:
 

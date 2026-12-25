@@ -11,7 +11,7 @@ runtime contract or product spec.
 
 This review inspected the local MineDojo reference checkout at:
 
-- `/Users/naem1023/git/minecraft-references/MineDojo`
+- `~/git/minecraft-references/MineDojo`
 
 The review used parallel subagent lanes:
 
@@ -29,7 +29,7 @@ MineDojo paper metadata:
 - arXiv: `2206.08853`
 - Initial arXiv date: 2022-06-17
 - Venue: NeurIPS 2022 Datasets and Benchmarks Track
-- Local README source: `/Users/naem1023/git/minecraft-references/MineDojo/README.md`
+- Local README source: `~/git/minecraft-references/MineDojo/README.md`
 
 ## Repo Boundary
 
@@ -58,63 +58,63 @@ The rejected translation target is:
 
 Important local paths:
 
-- `/Users/naem1023/git/minecraft-references/MineDojo/minedojo/data/download.py`
+- `~/git/minecraft-references/MineDojo/minedojo/data/download.py`
   - Zenodo download wiring for YouTube, Wiki, and Reddit datasets.
   - Useful as dataset source pointers only. The active runtime should not depend
     on downloading these corpora.
-- `/Users/naem1023/git/minecraft-references/MineDojo/minedojo/data/youtube_dataset.py`
+- `~/git/minecraft-references/MineDojo/minedojo/data/youtube_dataset.py`
   - Loader for YouTube JSON metadata records.
   - README scale claim: 730K+ narrated Minecraft videos, about 300K hours, and
     about 2.2B transcript words.
   - Useful offline for mechanics extraction, action skill inspiration, and
     human demonstration priors. Not action authority.
-- `/Users/naem1023/git/minecraft-references/MineDojo/minedojo/data/wiki_dataset.py`
+- `~/git/minecraft-references/MineDojo/minedojo/data/wiki_dataset.py`
   - Loader for Wiki page folders with `data.json`, `screenshot.png`, images,
     sprites, tables, text, and layout-related records.
   - README scale claim: about 7K Wiki pages.
   - Strongest external-knowledge candidate for extracting stable Minecraft
     mechanics, with license and version checks.
-- `/Users/naem1023/git/minecraft-references/MineDojo/minedojo/data/reddit_dataset.py`
+- `~/git/minecraft-references/MineDojo/minedojo/data/reddit_dataset.py`
   - Loader for Reddit post ids/types plus live PRAW metadata/comment fetch.
   - Requires Reddit API credentials for live metadata/comment access.
   - README scale claim: 340K+ posts and 6.6M comments.
   - Useful as weak community-tip and failure-pattern material only.
-- `/Users/naem1023/git/minecraft-references/MineDojo/minedojo/tasks/description_files/programmatic_tasks.yaml`
+- `~/git/minecraft-references/MineDojo/minedojo/tasks/description_files/programmatic_tasks.yaml`
   - 1,581 programmatic task entries.
   - Subagent count: harvest 895, combat 471, techtree 213, survival 2.
   - Contains natural-language prompts, generated guidance, and categories.
   - Useful for boring-competence probe ideas, not hidden CycleGoal planning.
-- `/Users/naem1023/git/minecraft-references/MineDojo/minedojo/tasks/description_files/creative_tasks.yaml`
+- `~/git/minecraft-references/MineDojo/minedojo/tasks/description_files/creative_tasks.yaml`
   - 1,560 creative task entries.
   - Subagent count by source: 1,042 `youtube`, 302 `gpt3`, 216 `manual`.
   - Useful for broad goal phrasing and creative-action review ideas, but lower
     confidence for executable details.
-- `/Users/naem1023/git/minecraft-references/MineDojo/minedojo/tasks/description_files/tasks_specs.yaml`
+- `~/git/minecraft-references/MineDojo/minedojo/tasks/description_files/tasks_specs.yaml`
   - 74 template specs.
   - Contains initial inventory, biome, target, reward, spawn, voxel, and lidar
     fields.
   - Useful for explicit fixture and verifier design.
-- `/Users/naem1023/git/minecraft-references/MineDojo/minedojo/sim/mc_meta/mc_constants.json`
+- `~/git/minecraft-references/MineDojo/minedojo/sim/mc_meta/mc_constants.json`
   - Subagent parsed counts: 400 crafting recipes, 51 smelting recipes, 392
     items, 236 blocks, 68 achievements, 1,819 stats.
   - Strong raw material for typed mechanics records and guide generation.
-- `/Users/naem1023/git/minecraft-references/MineDojo/minedojo/sim/mc_meta/mc.py`
+- `~/git/minecraft-references/MineDojo/minedojo/sim/mc_meta/mc.py`
   - Item lists, recipe-derived mappings, and biome map for MineDojo's Minecraft
     version.
   - Useful only after version normalization against this repo's server and
     Mineflayer version.
-- `/Users/naem1023/git/minecraft-references/MineDojo/minedojo/tasks/meta/utils/success_criteria.py`
+- `~/git/minecraft-references/MineDojo/minedojo/tasks/meta/utils/success_criteria.py`
   - Inventory, kill-stat, survival-time, and item-use success checks.
   - Useful as verifier pattern examples.
-- `/Users/naem1023/git/minecraft-references/MineDojo/minedojo/sim/handlers/agent/actions`
+- `~/git/minecraft-references/MineDojo/minedojo/sim/handlers/agent/actions`
   - Action handler vocabulary for craft, equip, place, smelt, camera, keyboard,
     and slot operations.
   - Useful as action-surface and schema inspiration only.
-- `/Users/naem1023/git/minecraft-references/MineDojo/minedojo/sim/handlers/agent/observations`
+- `~/git/minecraft-references/MineDojo/minedojo/sim/handlers/agent/observations`
   - Observation handler vocabulary for inventory, location, life stats, damage,
     achievements, voxels, lidar, POV, and related state.
   - Useful as evidence-field inspiration only.
-- `/Users/naem1023/git/minecraft-references/MineDojo/minedojo/sim/Malmo`
+- `~/git/minecraft-references/MineDojo/minedojo/sim/Malmo`
   - Vendored Malmo source and docs.
   - Low-level historical reference only. Do not adopt as active runtime
     architecture.

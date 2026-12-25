@@ -4,7 +4,7 @@ Search token: `V4_IMPLEMENTATION_EXPLANATION_2026_07_11`.
 
 Branch: `codex/capability-gated-social-sandbox-v4`
 Date: 2026-07-11
-Authority: `handoff-prompt.md` + active V4 central/implementation plans.
+Authority: active V4 central/implementation plans.
 
 This page explains **what was built in this handoff wave, why, and what is
 still blocked**. It is an implementation/reference note, not a replacement for
@@ -225,4 +225,3 @@ explicit approval.
 - Implementation plan: `project-docs/research/current-spine/capability-gated-social-sandbox-implementation-plan.md`
 - A1/A1R detail: `project-docs/research/benchmarks/individual-capability-manifest-a1.md`
 - Work log: `implementation-notes.md`
-- Handoff: `handoff-prompt.md`

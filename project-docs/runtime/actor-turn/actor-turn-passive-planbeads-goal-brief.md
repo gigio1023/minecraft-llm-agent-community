@@ -60,11 +60,9 @@ references as needed:
    - generated Mineflayer action authoring authority.
 10. `project-docs/runtime/overview/minecraft-basic-guide.md` - stable Minecraft
    mechanics guide for provider context.
-11. `project-docs/operations/handoffs/current-handoff-and-next-work.md` - dated current
-   state, live-run evidence, and unresolved risks.
-12. `project-docs/operations/setup/provider-setup.md` - provider auth, usage guard, and
+11. `project-docs/operations/setup/provider-setup.md` - provider auth, usage guard, and
     social-cycle run command reference.
-13. `project-docs/operations/setup/provider-free-tier-reset-windows.md` - OpenAI and
+12. `project-docs/operations/setup/provider-free-tier-reset-windows.md` - OpenAI and
     Gemini free-tier reset windows and Korea-time budget rules.
 
 Do not link broad historical plans as primary goal context unless a specific

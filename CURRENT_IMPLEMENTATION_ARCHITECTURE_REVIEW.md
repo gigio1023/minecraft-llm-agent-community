@@ -442,9 +442,8 @@ If documents disagree, start from:
 5. `project-docs/research/benchmarks/project-level-benchmark-plan.md`
 6. `project-docs/runtime/actor-turn/actor-turn-tool-calling-and-full-context-codegen.md`
 7. `project-docs/runtime/actor-turn/actor-episode-and-actor-turn-architecture.md`
-8. `project-docs/operations/handoffs/current-handoff-and-next-work.md`
-9. `project-docs/orientation/documentation-map.md`
-10. `project-docs/orientation/terminology.md`
+8. `project-docs/orientation/documentation-map.md`
+9. `project-docs/orientation/terminology.md`
 
 Reference docs under `project-docs/references/**` and historical docs under
 `project-docs/archive/**` are not active implementation specs unless a current

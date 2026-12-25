@@ -288,16 +288,14 @@ Read these documents to understand the full spec:
     - provider-visible basic Minecraft mechanics guide.
 19. `project-docs/runtime/actor-state-and-memory/social-actor-profiles-and-relationships.md`
     - actor profiles, role context, and relationship state.
-20. `project-docs/operations/handoffs/current-handoff-and-next-work.md`
-    - current implementation state and next work.
-21. `CURRENT_IMPLEMENTATION_ARCHITECTURE_REVIEW.md`
+20. `CURRENT_IMPLEMENTATION_ARCHITECTURE_REVIEW.md`
     - repo-internal whole-project implementation map for current boundaries,
       runtime flow, evidence, and risks.
-22. `project-docs/operations/audits/current-architecture-and-implementation-audit.md`
+21. `project-docs/operations/audits/current-architecture-and-implementation-audit.md`
     - latest architecture/implementation cross-check.
-23. `project-docs/orientation/agent-search-index.md`
+22. `project-docs/orientation/agent-search-index.md`
     - routing map and search tokens.
-24. `project-docs/orientation/terminology.md`
+23. `project-docs/orientation/terminology.md`
     - canonical terms such as `agent skill` and `action skill`.
 
 Setup docs:
@@ -475,7 +473,6 @@ those details in handoff and audit docs, not as the long-term spec itself.
 
 Current-state references:
 
-- `project-docs/operations/handoffs/current-handoff-and-next-work.md`
 - `project-docs/operations/audits/current-architecture-and-implementation-audit.md`
 
 As of this spec update, the current action-skill evidence baseline is described
